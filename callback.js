@@ -11,9 +11,10 @@ if (error) {
 } else if (code && state && realmId) {
   const handoff = new URLSearchParams({ code, state, realmId }).toString()
   el('title').textContent = 'QuickBooks approved the connection'
-  el('message').textContent = 'One step left: send the approval to Root Supply. It expires in a few minutes.'
+  el('message').textContent = 'Root Supply opens by itself. If your browser asks, let it open. You can close this page after.'
   el('open').href = 'rootsupply://quickbooks?' + handoff
   el('actions').hidden = false
+  el('note').textContent = 'Nothing happened? Click Open Root Supply. If that does nothing, copy the code and paste it into Root Supply.'
   el('copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(handoff)
@@ -22,4 +23,6 @@ if (error) {
       el('note').textContent = "Couldn't copy. Use Open Root Supply instead."
     }
   })
+  // Straight back to the app; the button stays in case the browser blocks it.
+  location.href = el('open').href
 }
